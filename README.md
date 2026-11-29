@@ -7,9 +7,8 @@
 </p>
 
 <p align="center">
-  <a href="[KEVIN: url seite]">Website</a> ·
-  <a href="[KEVIN: url cv]">CV</a> ·
-  <a href="mailto:[KEVIN: mail]">Mail</a>
+  <a href="https://kev-dev-gamma.vercel.app">Website</a> ·
+  <a href="mailto:kevin.schaberl.work@gmail.com">Mail</a>
 </p>
 
 <p align="center">
