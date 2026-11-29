@@ -19,7 +19,6 @@ text{font-family:jbm,ui-monospace,monospace;fill:var(--ink)}
 .repo{font-size:13px;font-weight:800;fill:var(--pink)}
 .msg{font-size:13px}
 .date{font-size:12px;fill:var(--muted)}
-.lnk{font-size:12px;font-weight:700}
 .acc{fill:var(--yel);stroke:var(--ink);stroke-width:3}
 .holo-bg{fill:var(--holo-bg);stroke:var(--ink);stroke-width:4}
 .up-l{font-size:11px;font-weight:700;letter-spacing:2px;fill:#7dd3fc}
@@ -72,9 +71,9 @@ text{font-family:jbm,ui-monospace,monospace;fill:var(--ink)}
 <text class="up-l" x="40" y="418" style="fill:#64748b;letter-spacing:1px">java · {{since}}</text>
 
 <!-- right: name -->
-<text class="name" x="330" y="68">{{name}}</text>
+<text class="name" x="330" y="68">SAOS</text>
 <rect class="acc" x="330" y="80" width="12" height="12"/>
-<text class="tag" x="352" y="91">{{tagline}}</text>
+<text class="tag" x="352" y="91">Kevin Schaberl</text>
 
 <!-- stat tiles -->
 <g>
@@ -99,7 +98,6 @@ text{font-family:jbm,ui-monospace,monospace;fill:var(--ink)}
 <text x="342" y="342"><tspan class="repo">{{c4_repo}}</tspan><tspan class="msg" dx="10">{{c4_msg}}</tspan></text><text class="date" x="802" y="342" text-anchor="end">{{c4_date}}</text>
 <text x="342" y="372"><tspan class="repo">{{c5_repo}}</tspan><tspan class="msg" dx="10">{{c5_msg}}</tspan></text><text class="date" x="802" y="372" text-anchor="end">{{c5_date}}</text>
 
-<!-- links + update stamp -->
-<text class="lnk" x="330" y="428">{{links}}</text>
+<!-- update stamp -->
 <text class="date" x="814" y="428" text-anchor="end">updated {{updated}}</text>
 </svg>
