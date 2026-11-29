@@ -7,9 +7,8 @@
 </p>
 
 <p align="center">
-  <a href="[SAOS: url seite]">Website</a> ·
-  <a href="[SAOS: url cv]">CV</a> ·
-  <a href="mailto:[SAOS: mail]">Mail</a>
+  <a href="https://kev-dev-gamma.vercel.app">Website</a> ·
+  <a href="https://github.com/Saos-EBB">Mail</a>
 </p>
 
 <p align="center">
