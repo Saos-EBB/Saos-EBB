@@ -75,6 +75,7 @@ async function main() {
   const commits = c.repositories.nodes
     .flatMap((r: any) =>
       (r.defaultBranchRef?.target?.history?.nodes ?? []).map((n: any) => ({ repo: r.name, ...n })))
+    .filter((x: any) => !x.messageHeadline.startsWith("Merge "))
     .sort((a: any, b: any) => b.committedDate.localeCompare(a.committedDate))
     .slice(0, 5);
 
