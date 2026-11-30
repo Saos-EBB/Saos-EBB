@@ -65,7 +65,7 @@ text{font-family:jbm,ui-monospace,monospace;fill:var(--ink)}
   <rect class="scan" x="200" y="24" width="100" height="100"/>
 </g>
 <text class="up-l" x="40" y="360">UPTIME // SINCE HELLO WORLD</text>
-<text class="up-v" x="40" y="392">1y 53d</text>
+<text class="up-v" x="40" y="392">1y 54d</text>
 <text class="up-l" x="40" y="418" style="fill:#64748b;letter-spacing:1px">java · 2025-10-07</text>
 
 <!-- right: name -->
@@ -78,7 +78,7 @@ text{font-family:jbm,ui-monospace,monospace;fill:var(--ink)}
   <rect class="sh" x="334" y="112" width="112" height="72"/><rect class="pn" x="330" y="108" width="112" height="72"/>
   <text class="lbl" x="342" y="128">REPOS</text><text class="val" x="342" y="166">18</text>
   <rect class="sh" x="462" y="112" width="112" height="72"/><rect class="pn" x="458" y="108" width="112" height="72"/>
-  <text class="lbl" x="470" y="128">COMMITS 2026</text><text class="val" x="470" y="166">2,583</text>
+  <text class="lbl" x="470" y="128">COMMITS 2026</text><text class="val" x="470" y="166">2,597</text>
   <rect class="sh" x="590" y="112" width="112" height="72"/><rect class="pn" x="586" y="108" width="112" height="72"/>
   <text class="lbl" x="598" y="128">STARS</text><text class="val" x="598" y="166">0</text>
   <rect class="sh" x="718" y="112" width="100" height="72"/><rect class="pn" x="714" y="108" width="100" height="72"/>
@@ -90,12 +90,12 @@ text{font-family:jbm,ui-monospace,monospace;fill:var(--ink)}
 <rect class="pn" x="330" y="200" width="484" height="196"/>
 <rect class="ttlbox" x="330" y="200" width="200" height="26"/>
 <text class="ttl" x="342" y="218">LATEST COMMITS</text>
-<text x="342" y="252"><tspan class="repo">kev.dev</tspan><tspan class="msg" dx="10">Merge PR #96: neue Seite unter /me, /tryou…</tspan></text><text class="date" x="802" y="252" text-anchor="end">11-29</text>
-<text x="342" y="282"><tspan class="repo">Saos-EBB</tspan><tspan class="msg" dx="10">Merge pull request #1 from Saos-EBB/mr.sl…</tspan></text><text class="date" x="802" y="282" text-anchor="end">11-29</text>
-<text x="342" y="312"><tspan class="repo">kev.dev</tspan><tspan class="msg" dx="10">perf(lab): Raumlicht hinter offener Seite …</tspan></text><text class="date" x="802" y="312" text-anchor="end">11-29</text>
-<text x="342" y="342"><tspan class="repo">kev.dev</tspan><tspan class="msg" dx="10">feat(lab): adhd-Lab – Fokus-Scroll, Canvas…</tspan></text><text class="date" x="802" y="342" text-anchor="end">11-29</text>
-<text x="342" y="372"><tspan class="repo">ReleaseWatcher</tspan><tspan class="msg" dx="10">chore: skills-lock.json aktualisiert</tspan></text><text class="date" x="802" y="372" text-anchor="end">11-29</text>
+<text x="342" y="252"><tspan class="repo">kev.dev</tspan><tspan class="msg" dx="10">Merge pull request #99 from Saos-EBB/feat/…</tspan></text><text class="date" x="802" y="252" text-anchor="end">11-30</text>
+<text x="342" y="282"><tspan class="repo">kev.dev</tspan><tspan class="msg" dx="10">feat(me): Kanji-Hovercards, Bilder/Clips g…</tspan></text><text class="date" x="802" y="282" text-anchor="end">11-30</text>
+<text x="342" y="312"><tspan class="repo">kev.dev</tspan><tspan class="msg" dx="10">feat(me): EN-Texte</tspan></text><text class="date" x="802" y="312" text-anchor="end">11-30</text>
+<text x="342" y="342"><tspan class="repo">kev.dev</tspan><tspan class="msg" dx="10">chore(me): Aufräumen nach dem Umbau</tspan></text><text class="date" x="802" y="342" text-anchor="end">11-30</text>
+<text x="342" y="372"><tspan class="repo">kev.dev</tspan><tspan class="msg" dx="10">feat(me): Kontakt ruhig mit Angebot, Demos…</tspan></text><text class="date" x="802" y="372" text-anchor="end">11-30</text>
 
 <!-- update stamp -->
-<text class="date" x="814" y="428" text-anchor="end">updated 2026-11-29</text>
+<text class="date" x="814" y="428" text-anchor="end">updated 2026-11-30</text>
 </svg>
