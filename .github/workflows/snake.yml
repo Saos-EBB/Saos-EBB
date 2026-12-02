@@ -1,4 +1,4 @@
-name: Generate profile games
+name: Generate profile games + card
 
 on:
   schedule:
@@ -49,6 +49,13 @@ jobs:
           if [ -n "$STATS_TOKEN" ]; then python3 hours.py dist; else cp assets/hours.svg assets/hours-dark.svg dist/; fi
         env:
           STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+
+      - name: Profile card
+        run: npx -y tsx@4.23.15 scripts/update.ts dist
+        env:
+          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+          USER_NAME: ${{ vars.USER_NAME }}
+          HELLO_WORLD_DATE: ${{ vars.HELLO_WORLD_DATE }}
 
       - uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
