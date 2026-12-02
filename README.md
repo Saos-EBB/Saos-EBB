@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="card-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="card.svg">
-    <img alt="SAOS / Kevin Schaberl: GitHub stats and latest commits" src="card.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Saos-EBB/Saos-EBB/output/card-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Saos-EBB/Saos-EBB/output/card.svg">
+    <img alt="SAOS / Kevin Schaberl: GitHub stats and latest commits" src="https://raw.githubusercontent.com/Saos-EBB/Saos-EBB/output/card.svg">
   </picture>
 </p>
 

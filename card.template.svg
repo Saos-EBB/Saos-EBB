@@ -30,6 +30,10 @@ text{font-family:jbm,ui-monospace,monospace;fill:var(--ink)}
 @keyframes shift{0%,100%{transform:translate(-4px,0)}50%{transform:translate(4px,1px)}}
 @keyframes scan{from{transform:translateY(0)}to{transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){.wo,.wo-r,.scan{animation:none}}
+.badge{font-size:10px;font-weight:800;letter-spacing:1px;fill:#0b0b14}
+.b-feat{fill:#22c55e}.b-fix{fill:#ef4444}.b-docs{fill:#3b82f6}.b-other{fill:#a3a3a3}
+.sp{fill:var(--pink)}
+.sml{font-size:11px;fill:var(--muted)}
 </style>
 <defs>
   <pattern id="ht" width="10" height="10" patternUnits="userSpaceOnUse"><circle class="dotc" cx="5" cy="5" r="2"/></pattern>
@@ -73,29 +77,28 @@ text{font-family:jbm,ui-monospace,monospace;fill:var(--ink)}
 <rect class="acc" x="330" y="80" width="12" height="12"/>
 <text class="tag" x="352" y="91">Kevin Schaberl</text>
 
+<!-- activity: contributions per day, last 30 days -->
+<text class="lbl" x="592" y="40">LAST 30 DAYS</text>
+<line x1="592" y1="100" x2="814" y2="100" stroke="var(--muted)" stroke-width="1" opacity=".4"/>
+{{spark}}
+
 <!-- stat tiles -->
 <g>
-  <rect class="sh" x="334" y="112" width="112" height="72"/><rect class="pn" x="330" y="108" width="112" height="72"/>
-  <text class="lbl" x="342" y="128">REPOS</text><text class="val" x="342" y="166">{{repos}}</text>
-  <rect class="sh" x="462" y="112" width="112" height="72"/><rect class="pn" x="458" y="108" width="112" height="72"/>
-  <text class="lbl" x="470" y="128">COMMITS {{year}}</text><text class="val" x="470" y="166">{{commits}}</text>
-  <rect class="sh" x="590" y="112" width="112" height="72"/><rect class="pn" x="586" y="108" width="112" height="72"/>
-  <text class="lbl" x="598" y="128">STARS</text><text class="val" x="598" y="166">{{stars}}</text>
-  <rect class="sh" x="718" y="112" width="100" height="72"/><rect class="pn" x="714" y="108" width="100" height="72"/>
-  <text class="lbl" x="726" y="128">FOLLOWERS</text><text class="val" x="726" y="166">{{followers}}</text>
+  <rect class="sh" x="334" y="124" width="150" height="72"/><rect class="pn" x="330" y="120" width="150" height="72"/>
+  <text class="lbl" x="342" y="140">COMMITS {{year}}</text><text class="val" x="342" y="178">{{commits}}</text>
+  <rect class="sh" x="501" y="124" width="150" height="72"/><rect class="pn" x="497" y="120" width="150" height="72"/>
+  <text class="lbl" x="509" y="140">THIS WEEK</text><text class="val" x="509" y="178">{{week}}</text><text class="sml" x="637" y="178" text-anchor="end">{{trend}}</text>
+  <rect class="sh" x="668" y="124" width="150" height="72"/><rect class="pn" x="664" y="120" width="150" height="72"/>
+  <text class="lbl" x="676" y="140">STREAK</text><text class="val" x="676" y="178">{{streak}}d</text><text class="sml" x="804" y="178" text-anchor="end">{{repos}} repos</text>
 </g>
 
-<!-- latest commits -->
-<rect class="sh" x="334" y="204" width="484" height="196"/>
-<rect class="pn" x="330" y="200" width="484" height="196"/>
-<rect class="ttlbox" x="330" y="200" width="200" height="26"/>
-<text class="ttl" x="342" y="218">LATEST COMMITS</text>
-<text x="342" y="252"><tspan class="repo">{{c1_repo}}</tspan><tspan class="msg" dx="10">{{c1_msg}}</tspan></text><text class="date" x="802" y="252" text-anchor="end">{{c1_date}}</text>
-<text x="342" y="282"><tspan class="repo">{{c2_repo}}</tspan><tspan class="msg" dx="10">{{c2_msg}}</tspan></text><text class="date" x="802" y="282" text-anchor="end">{{c2_date}}</text>
-<text x="342" y="312"><tspan class="repo">{{c3_repo}}</tspan><tspan class="msg" dx="10">{{c3_msg}}</tspan></text><text class="date" x="802" y="312" text-anchor="end">{{c3_date}}</text>
-<text x="342" y="342"><tspan class="repo">{{c4_repo}}</tspan><tspan class="msg" dx="10">{{c4_msg}}</tspan></text><text class="date" x="802" y="342" text-anchor="end">{{c4_date}}</text>
-<text x="342" y="372"><tspan class="repo">{{c5_repo}}</tspan><tspan class="msg" dx="10">{{c5_msg}}</tspan></text><text class="date" x="802" y="372" text-anchor="end">{{c5_date}}</text>
+<!-- latest commits, grouped by repo -->
+<rect class="sh" x="334" y="216" width="484" height="200"/>
+<rect class="pn" x="330" y="212" width="484" height="200"/>
+<rect class="ttlbox" x="330" y="212" width="200" height="26"/>
+<text class="ttl" x="342" y="230">LATEST COMMITS</text>
+{{commit_rows}}
 
 <!-- update stamp -->
-<text class="date" x="814" y="428" text-anchor="end">updated {{updated}}</text>
+<text class="date" x="814" y="440" text-anchor="end">updated {{updated}} UTC · hourly</text>
 </svg>
