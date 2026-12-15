@@ -99,8 +99,9 @@ def render(card, hours, langs, photo, rng, game=None):
              f'<text class="p-lbl" x="{W - M - 24}" y="{M + 38}" text-anchor="end">UPTIME</text>'
              f'<text class="p-big" x="{W - M - 24}" y="{M + 76}" text-anchor="end" fill="{C["blue"]}">{escape(card["uptime"])}</text>')
 
-    yc = hours.get('year_commits')
-    stats = [(f'COMMITS {card["year"]}', f'{yc:,}' if yc is not None else card['commits'], C['ink'], 'all repos' if yc is not None else ''),
+    yc = hours.get('last365')  # all repos, private included (hours.py)
+    stats = [('COMMITS 365D', f'{yc:,}', C['ink'], 'last 365 days') if yc is not None
+             else (f'COMMITS {card["year"]}', card['commits'], C['ink'], ''),
              ('THIS WEEK', card['week'], C['ink'], f'{card["trend"]} vs last' if card['trend'] else ''),
              ('STREAK', f'{card["streak"]}d', C['pink'], ''),
              ('REPOS', str(langs['repos']), C['ink'], f'{card["repos"]} public')]
