@@ -158,6 +158,12 @@ async function main() {
   writeFileSync(`${out}/card.svg`, svg);
   // dark copy for <picture>: make the dark-mode block unconditional
   writeFileSync(`${out}/card-dark.svg`, svg.replace("@media (prefers-color-scheme:dark){", "@media all{"));
+  // raw values for panel.py
+  writeFileSync(`${out}/card.json`, JSON.stringify({
+    uptime: data.uptime, since: data.since, repos: data.repos, year: data.year, commits: data.commits,
+    week: data.week, trend: data.trend, streak: data.streak, updated: data.updated,
+    latest: commits.slice(0, 5).map((c: any) => ({ repo: c.repo, msg: c.messageHeadline, ago: ago(c.committedDate, now) })),
+  }, null, 1));
   console.log({ ...data, spark: "…", commit_rows: "…" });
 }
 
