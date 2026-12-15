@@ -26,7 +26,7 @@ def block(hours):
         if songs:
             s = songs[0]
             t = html.escape(s['title'], quote=True)
-            cells.append(f'<a href="https://www.youtube.com/watch?v={s["id"]}" target="_blank" title="{h:02d}:00 · {t}">'
+            cells.append(f'<a href="https://www.youtube.com/watch?v={s["id"]}" title="{h:02d}:00 · {t}">'
                          + pic(f'{h:02d}', f'{h:02d}:00 · {t}') + '</a>')
         else:
             cells.append(pic(f'{h:02d}', f'{h:02d}:00'))
