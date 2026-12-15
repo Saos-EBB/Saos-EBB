@@ -47,7 +47,7 @@ jobs:
         # STATS_TOKEN sees private repos; GITHUB_TOKEN fallback only public ones
         run: python3 langs.py dist
         env:
-          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN || secrets.ACCESS_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit-hour chart
@@ -55,7 +55,7 @@ jobs:
         run: |
           if [ -n "$STATS_TOKEN" ]; then python3 hours.py dist; else cp assets/hours.svg assets/hours-dark.svg dist/; fi
         env:
-          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN || secrets.ACCESS_TOKEN }}
 
       - name: Profile card
         run: npx -y tsx@4.23.15 scripts/update.ts dist
