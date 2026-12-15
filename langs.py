@@ -52,7 +52,7 @@ def render(items, rest, theme, font, n_repos):
             + (f'fill="{fill}" class="px" style="animation-delay:{i * 80 + c * 15}ms"/>' if c < lit else 'class="off"/>')
             for c in range(CELLS))
         rows.append(f'<text class="nm" x="52" y="{y}">{name.upper()}</text>{cells}'
-                    f'<text class="pc" x="788" y="{y}" text-anchor="end">{100 * size / whole:4.1f}%</text>')
+                    f'<text class="pc" x="788" y="{y}" text-anchor="end">{100 * size / whole:.3f}%</text>')
 
     h = TOP + len(parts) * ROW_H + 24
     css = (font +
@@ -105,7 +105,7 @@ def main():
 
     print(f'login {login} | repos {n_repos} | ignored {sorted(ignore)}')
     whole = sum(total.values()) or 1
-    print(' '.join(f'{n}:{100 * s / whole:.1f}%' for n, s in ranked[:top]))
+    print(' '.join(f'{n}:{100 * s / whole:.3f}%' for n, s in ranked[:top]))
 
 
 if __name__ == '__main__':
