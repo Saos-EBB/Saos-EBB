@@ -76,7 +76,9 @@ def render(card, hours, langs, photo, rng):
              f'<text class="big" x="832" y="100" text-anchor="end" fill="{C["blue"]}">{escape(card["uptime"])}</text>')
 
     # stat tiles
-    stats = [(f'COMMITS {card["year"]}', card['commits'], C['ink'], ''),
+    # commits of the year over all repos (hours.py, private included); card.json only sees what the token can access
+    commits = f'{hours["year_commits"]:,}' if 'year_commits' in hours else card['commits']
+    stats = [(f'COMMITS {card["year"]}', commits, C['ink'], 'all repos' if 'year_commits' in hours else ''),
              ('THIS WEEK', card['week'], C['ink'], f'{card["trend"]} vs last' if card['trend'] else ''),
              ('STREAK', f'{card["streak"]}d', C['pink'], ''),
              ('REPOS', str(langs['repos']), C['ink'], f'{card["repos"]} public')]
