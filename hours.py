@@ -176,11 +176,10 @@ def main():
     months = int(os.environ.get('HOURS_MONTHS') or 6)
     since = (datetime.now(timezone.utc) - timedelta(days=round(months * 30.437))).strftime('%Y-%m-%dT%H:%M:%SZ')
 
-    year = datetime.now(timezone.utc).year
-    jan1 = f'{year}-01-01T00:00:00Z'
-    scanned, all_dates = collect_dates(login, token, min(since, jan1))  # ISO strings sort by time
+    since365 = (datetime.now(timezone.utc) - timedelta(days=365)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    scanned, all_dates = collect_dates(login, token, min(since, since365))  # ISO strings sort by time
     dates = [d for d in all_dates if d >= since]
-    year_commits = sum(d >= jan1 for d in all_dates)  # all repos, private included
+    last365 = sum(d >= since365 for d in all_dates)  # all repos, private included
     counts = [0] * 24
     for d in dates:
         counts[local_hour(d)] += 1
@@ -194,11 +193,11 @@ def main():
             f.write(render(counts, months, theme, font, hues))
 
     with open(os.path.join(out, 'hours.json'), 'w', encoding='utf-8') as f:  # raw values for panel.py
-        json.dump({'counts': counts, 'months': months, 'tz': TZ_NAME, 'year': year, 'year_commits': year_commits}, f)
+        json.dump({'counts': counts, 'months': months, 'tz': TZ_NAME, 'last365': last365}, f)
 
     peak = counts.index(max(counts))
     print(f'login {login} | since {since} | tz {"zoneinfo" if _TZ else "fallback CET/CEST"}')
-    print(f'repos scanned: {scanned} | commits counted: {len(dates)} | {year}: {year_commits}')
+    print(f'repos scanned: {scanned} | commits counted: {len(dates)} | last 365 days: {last365}')
     print('per hour: ' + ' '.join(f'{h:02d}:{n}' for h, n in enumerate(counts)))
     print(f'peak: {peak:02d}:00 ({counts[peak]})')
 
