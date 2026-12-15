@@ -64,6 +64,10 @@ jobs:
           USER_NAME: ${{ vars.USER_NAME }}
           HELLO_WORLD_DATE: ${{ vars.HELLO_WORLD_DATE }}
 
+      - name: Panel
+        # reads card.json, hours.json, langs.json from dist; photo rotates a/b/c by hour
+        run: python3 panel.py dist
+
       - uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
