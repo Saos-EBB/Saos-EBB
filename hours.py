@@ -165,6 +165,30 @@ def render(counts, months, theme, font, hues):
             + ''.join(bars) + ''.join(labels) + '</svg>\n')
 
 
+def render_split(counts, months, theme, font, hues):
+    """Same chart cut into a header strip + one SVG per hour, so the README can link every bar."""
+    svg = render(counts, months, theme, font, hues)
+    head_end = svg.index('<line ')
+    style = svg[svg.index('<style>'):svg.index('</style>') + 8]
+    texts = svg[svg.index('<text class="t"'):head_end]
+    head = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="30" viewBox="0 0 {W} 30">'
+            f'{style}{texts}</svg>\n')
+    slot = (W - 2 * PAD_X) / 24
+    _, muted = THEMES[theme]
+    bars = [b for b in svg.split('<rect ')[1:]]
+    labels = {int(t.split('>')[1][:2]): '<text ' + t.split('</text>')[0] + '</text>'
+              for t in svg.split('<text ')[3:]}
+    parts = []
+    for h in range(24):
+        x0 = PAD_X + h * slot
+        bar = '<rect ' + bars[h].split('</rect>')[0] + '</rect>'
+        parts.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{slot:.0f}" height="{H - 30}" '
+                     f'viewBox="{x0:.1f} 30 {slot:.1f} {H - 30}">{style}'
+                     f'<line x1="{x0:.1f}" y1="{BASE + 0.5}" x2="{x0 + slot:.1f}" y2="{BASE + 0.5}" '
+                     f'stroke="{muted}" stroke-opacity=".35"/>{bar}{labels.get(h, "")}</svg>\n')
+    return head, parts
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -188,6 +212,14 @@ def main():
     for theme, name in (('light', 'hours.svg'), ('dark', 'hours-dark.svg')):
         with open(os.path.join(out, name), 'w', encoding='utf-8', newline='\n') as f:
             f.write(render(counts, months, theme, font, hues))
+        head, parts = render_split(counts, months, theme, font, hues)
+        sfx = '-dark' if theme == 'dark' else ''
+        os.makedirs(os.path.join(out, 'hours'), exist_ok=True)
+        with open(os.path.join(out, 'hours', f'head{sfx}.svg'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(head)
+        for h, part in enumerate(parts):
+            with open(os.path.join(out, 'hours', f'{h:02d}{sfx}.svg'), 'w', encoding='utf-8', newline='\n') as f:
+                f.write(part)
 
     peak = counts.index(max(counts))
     print(f'login {login} | since {since} | tz {"zoneinfo" if _TZ else "fallback CET/CEST"}')
