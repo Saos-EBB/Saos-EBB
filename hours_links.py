@@ -1,4 +1,4 @@
-"""Panel + song row under it (same paragraph, no gap): 24 cells (hour + note), each linked to the top song of that hour.
+"""Song links under the panel: 24 cells (hour + note) in two rows of 12, each linked to the top song of that hour.
 
 Usage: python hours_links.py [HOURS_JSON]   (default: kev-me's data/music/hours.json on GitHub)
 Writes assets/cells/NN.svg + NN-off.svg and rewrites the block between the hours markers in README.md.
@@ -14,20 +14,18 @@ import urllib.request
 SRC = 'https://raw.githubusercontent.com/Saos-EBB/kev-me/main/data/music/hours.json'
 RAW = 'https://raw.githubusercontent.com/Saos-EBB/Saos-EBB/main/assets/cells'
 START, END = '<!-- hours:start -->', '<!-- hours:end -->'
-W, H = 880, 44
+CW, CH = 24, 40  # 12 cells = 288 px: two rows fit even a 320 px phone
 C = dict(bg='#05070d', line='#1e293b', blue='#38bdf8', pink='#f472b6', off='#475569', offnote='#334155')
 
 
 def cell(h, on):
-    x0, x1 = round(h * W / 24), round((h + 1) * W / 24)  # widths add up to exactly 880
-    w = x1 - x0
     num, note = (C['blue'], C['pink']) if on else (C['off'], C['offnote'])
-    edge = f'<rect x="{w - 1}" width="1" height="{H}" fill="{C["line"]}"/>' if h < 23 else ''
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{H}" viewBox="0 0 {w} {H}">'
-            f'<rect width="{w}" height="{H}" fill="{C["bg"]}"/>{edge}'
-            f'<text x="{w / 2}" y="19" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" '
+    edge = f'<rect x="{CW - 1}" width="1" height="{CH}" fill="{C["line"]}"/>' if h % 12 != 11 else ''
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{CW}" height="{CH}" viewBox="0 0 {CW} {CH}">'
+            f'<rect width="{CW}" height="{CH}" fill="{C["bg"]}"/>{edge}'
+            f'<text x="12" y="17" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" '
             f'font-weight="700" fill="{num}">{h:02d}</text>'
-            f'<text x="{w / 2}" y="36" text-anchor="middle" font-family="ui-monospace,monospace" font-size="14" '
+            f'<text x="12" y="33" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13" '
             f'fill="{note}">♪</text></svg>\n')
 
 
@@ -40,9 +38,8 @@ def block(hours):
                        f'<img src="{RAW}/{h:02d}.svg" alt="{t}"></a>')
         else:
             out.append(f'<img src="{RAW}/{h:02d}-off.svg" alt="{h:02d}:00 · no song">')
-    panel = ('<img alt="SAOS: stats, latest commits, languages and commits by hour" '
-             'src="https://raw.githubusercontent.com/Saos-EBB/Saos-EBB/output/panel.svg">')
-    return f'{START}\n<p align="center">{panel}<br>{"".join(out)}</p>\n{END}'
+    return (f'{START}\n<p align="center"><sub>♪ song of the hour, click an hour</sub><br>'
+            f'{"".join(out[:12])}<br>{"".join(out[12:])}</p>\n{END}')
 
 
 def main():
