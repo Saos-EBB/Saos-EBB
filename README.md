@@ -30,3 +30,9 @@
     <img alt="most used languages, private repos included" src="https://raw.githubusercontent.com/Saos-EBB/Saos-EBB/output/langs.svg">
   </picture>
 </p>
+
+<iframe src="https://www.youtube.com/embed/E3Er_jrkhls" width="560" height="315"></iframe>
+
+<video src="https://example.com/a.mp4" controls></video>
+
+<audio src="https://example.com/a.mp3" controls></audio>
