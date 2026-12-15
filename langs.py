@@ -4,6 +4,7 @@ Usage: python langs.py OUT_DIR   -> OUT_DIR/langs.svg, OUT_DIR/langs-dark.svg
 Env:   STATS_TOKEN (or GITHUB_TOKEN), GITHUB_REPOSITORY_OWNER (default Saos-EBB),
        LANGS_TOP (default 8), LANGS_IGNORE (comma list, default "HTML,CSS"). Stdlib only.
 """
+import json
 import os
 import sys
 import urllib.error
@@ -103,8 +104,11 @@ def main():
         with open(os.path.join(out, name), 'w', encoding='utf-8', newline='\n') as f:
             f.write(render(items, rest, theme, font, n_repos))
 
-    print(f'login {login} | repos {n_repos} | ignored {sorted(ignore)}')
     whole = sum(total.values()) or 1
+    with open(os.path.join(out, 'langs.json'), 'w', encoding='utf-8') as f:  # raw values for panel.py
+        json.dump({'repos': n_repos, 'langs': [[n, 100 * s / whole] for n, s in ranked[:top]]}, f)
+
+    print(f'login {login} | repos {n_repos} | ignored {sorted(ignore)}')
     print(' '.join(f'{n}:{100 * s / whole:.3f}%' for n, s in ranked[:top]))
 
 
