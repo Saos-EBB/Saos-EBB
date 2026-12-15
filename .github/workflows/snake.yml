@@ -43,6 +43,13 @@ jobs:
           echo "$g" > dist/game.txt
           echo "game: $g"
 
+      - name: Most used languages
+        # STATS_TOKEN sees private repos; GITHUB_TOKEN fallback only public ones
+        run: python3 langs.py dist
+        env:
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Commit-hour chart
         # needs a token that can read private repos; without it the committed snapshot is used
         run: |
