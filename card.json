@@ -1,0 +1,38 @@
+{
+ "uptime": "1y 73d",
+ "since": "2025-10-07",
+ "repos": "13",
+ "year": "2026",
+ "commits": "2,603",
+ "week": "408",
+ "trend": "▼ 13%",
+ "streak": "25",
+ "updated": "2026-12-19 13:15",
+ "latest": [
+  {
+   "repo": "JoBBoT",
+   "msg": "chore(repo): set up issue tracker, feature map and Claude workflow (#6)",
+   "ago": "1h"
+  },
+  {
+   "repo": "saos-yt-apk",
+   "msg": "Video mode, ring haptics, error log, performance (#1)",
+   "ago": "15h"
+  },
+  {
+   "repo": "AniScript",
+   "msg": "Update version to 0.2.7 and improve theater mode",
+   "ago": "16h"
+  },
+  {
+   "repo": "saos-yt-apk",
+   "msg": "Cookie-Hinweis vorab ablehnen (behebt Aussetzer beim Streamen), READM…",
+   "ago": "22h"
+  },
+  {
+   "repo": "saos-yt-apk",
+   "msg": "SAOS YT als Android-App: aus hyperland-new/apps/yt-apk herausgelöst",
+   "ago": "22h"
+  }
+ ]
+}
