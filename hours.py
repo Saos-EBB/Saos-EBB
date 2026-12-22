@@ -58,11 +58,16 @@ def list_repos(login, token):
 def collect_dates(login, token, since):
     repos = [r for r in list_repos(login, token) if not r.get('fork')]
     seen, dates, scanned = set(), [], 0
-    q = urllib.parse.urlencode({'author': login, 'since': since, 'per_page': 100})
+    # The author filter by login misses commits in freshly pushed repos, the noreply
+    # address finds them. Ask with both, the sha set removes duplicates.
+    authors = [login, f'{login}@users.noreply.github.com']
     for repo in repos:
         full = repo['full_name']
+        commits = []
         try:
-            commits = list(paginate(f'{API}/repos/{full}/commits?{q}', token))
+            for author in authors:
+                q = urllib.parse.urlencode({'author': author, 'since': since, 'per_page': 100})
+                commits += list(paginate(f'{API}/repos/{full}/commits?{q}', token))
         except urllib.error.HTTPError as e:
             if e.code in (409, 404, 403, 451):  # empty, gone, blocked
                 continue
