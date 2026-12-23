@@ -6,12 +6,14 @@ I'm a junior developer who builds and curates my own harnesses: I take tools apa
 
 | Project | What it is |
 |---|---|
-| [myWebLib](https://github.com/Saos-EBB/myWebLib) | My web toolkit: one kernel, many modules, several demo tenants from one codebase *(coming soon)* |
+| [myWebLib](https://github.com/Saos-EBB/myWebLib) | My web toolkit: one kernel, many modules, several demo tenants from one codebase |
 | [YourBrand.Java](https://github.com/Saos-EBB/YourBrand.Java) | White-label community backend in Java, modular, with its own kernel |
 | [JoB.BoT](https://github.com/Saos-EBB/JoB.BoT) | My job-search pipeline: scrapers, filters and cover letters with a local LLM |
 | [AoeGrinder](https://github.com/Saos-EBB/AoeGrinder) | Browser roguelike about AoE grinding (Frost Grind), TypeScript and three.js, [playable live](https://saosgonegametry02.vercel.app/) |
 | [ARTEXLight](https://github.com/Saos-EBB/ARTEXLight) | Lean web security checker for local LLMs, 38 vulnerability classes, eval with ground truth |
 | [saos-skills](https://github.com/Saos-EBB/saos-skills) | My Claude Code plugin: 26 skills and a git guard hook |
+
+Also public: [YourBrand.TS](https://github.com/Saos-EBB/YourBrand.TS) · [saos-desktop](https://github.com/Saos-EBB/saos-desktop) · [Reusable](https://github.com/Saos-EBB/Reusable) · [saos-yt](https://github.com/Saos-EBB/saos-yt) · [saos-yt-apk](https://github.com/Saos-EBB/saos-yt-apk) · [wireframe-renderer](https://github.com/Saos-EBB/wireframe-renderer) · [UserScripts](https://github.com/Saos-EBB/UserScripts) · [java-learning](https://github.com/Saos-EBB/java-learning)
 
 <details>
 <summary>Deutsch</summary>
@@ -20,12 +22,14 @@ Ich bin Junior-Entwickler und baue und kuratiere meine eigenen Harnesses: Ich ne
 
 | Projekt | Worum es geht |
 |---|---|
-| [myWebLib](https://github.com/Saos-EBB/myWebLib) | Mein Web-Baukasten: ein Kernel, viele Module, mehrere Demo-Mandanten aus einer Codebasis *(folgt)* |
+| [myWebLib](https://github.com/Saos-EBB/myWebLib) | Mein Web-Baukasten: ein Kernel, viele Module, mehrere Demo-Mandanten aus einer Codebasis |
 | [YourBrand.Java](https://github.com/Saos-EBB/YourBrand.Java) | White-Label-Community-Backend in Java, modular, mit eigenem Kernel |
 | [JoB.BoT](https://github.com/Saos-EBB/JoB.BoT) | Meine Jobsuche-Pipeline: Scraper, Filter und Anschreiben mit lokalem LLM |
 | [AoeGrinder](https://github.com/Saos-EBB/AoeGrinder) | Browser-Roguelike übers AoE-Grinden (Frost Grind), TypeScript und three.js, [live spielbar](https://saosgonegametry02.vercel.app/) |
 | [ARTEXLight](https://github.com/Saos-EBB/ARTEXLight) | Schlanker Web-Security-Checker für lokale LLMs, 38 Schwachstellenklassen, Eval mit Ground Truth |
 | [saos-skills](https://github.com/Saos-EBB/saos-skills) | Mein Claude-Code-Plugin: 26 Skills und ein Git-Guard-Hook |
+
+Außerdem öffentlich: [YourBrand.TS](https://github.com/Saos-EBB/YourBrand.TS) · [saos-desktop](https://github.com/Saos-EBB/saos-desktop) · [Reusable](https://github.com/Saos-EBB/Reusable) · [saos-yt](https://github.com/Saos-EBB/saos-yt) · [saos-yt-apk](https://github.com/Saos-EBB/saos-yt-apk) · [wireframe-renderer](https://github.com/Saos-EBB/wireframe-renderer) · [UserScripts](https://github.com/Saos-EBB/UserScripts) · [java-learning](https://github.com/Saos-EBB/java-learning)
 
 </details>
 
