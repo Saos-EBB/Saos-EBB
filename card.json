@@ -1,0 +1,38 @@
+{
+ "uptime": "1y 80d",
+ "since": "2025-10-07",
+ "repos": "15",
+ "year": "2026",
+ "commits": "2,564",
+ "week": "140",
+ "trend": "▼ 78%",
+ "streak": "32",
+ "updated": "2026-12-26 10:06",
+ "latest": [
+  {
+   "repo": "myWebLib",
+   "msg": "docs: name private source repos neutrally",
+   "ago": "2d"
+  },
+  {
+   "repo": "myWebLib",
+   "msg": "docs: no concrete throttle values in public docs",
+   "ago": "2d"
+  },
+  {
+   "repo": "myWebLib",
+   "msg": "docs: Lasttest-Ergebnisse vor und nach dem Umbau ins README",
+   "ago": "2d"
+  },
+  {
+   "repo": "myWebLib",
+   "msg": "docs: LICENSE (All rights reserved)",
+   "ago": "2d"
+  },
+  {
+   "repo": "myWebLib",
+   "msg": "docs: README auf Englisch und Deutsch neu",
+   "ago": "2d"
+  }
+ ]
+}
