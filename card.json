@@ -1,0 +1,38 @@
+{
+ "uptime": "1y 87d",
+ "since": "2025-10-07",
+ "repos": "17",
+ "year": "2027",
+ "commits": "0",
+ "week": "78",
+ "trend": "▼ 51%",
+ "streak": "0",
+ "updated": "2027-01-02 06:27",
+ "latest": [
+  {
+   "repo": "mr.slave",
+   "msg": "feat(desktop): Desktop-App mit WhatsApp übers Handy und Chats (#20)",
+   "ago": "3d"
+  },
+  {
+   "repo": "saos-yt-apk",
+   "msg": "feat(phone): play from search, first hit starts right away (#1)",
+   "ago": "6d"
+  },
+  {
+   "repo": "mr.slave",
+   "msg": "feat(app): Sprache, Nachrichten, Bericht und Claude-Aufträge (Steps 2…",
+   "ago": "6d"
+  },
+  {
+   "repo": "mr.slave",
+   "msg": "feat: Step 1 bis 19 nach main, Fragen an die KI am Laptop (#18)",
+   "ago": "7d"
+  },
+  {
+   "repo": "mr.slave",
+   "msg": "chore(setup): Setup-Check und Status (#2)",
+   "ago": "7d"
+  }
+ ]
+}
